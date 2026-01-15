@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Funky retro palette */
+    --background: 40 33% 94%;
+    --foreground: 10 20% 18%;
+
+    --card: 40 33% 94%;
+    --card-foreground: 10 20% 18%;
+
+    --popover: 40 33% 94%;
+    --popover-foreground: 10 20% 18%;
+
+    --primary: 160 26% 39%;
+    --primary-foreground: 40 33% 94%;
+
+    --secondary: 16 65% 57%;
+    --secondary-foreground: 40 33% 94%;
+
+    --muted: 40 20% 88%;
+    --muted-foreground: 10 10% 40%;
+
+    --accent: 43 76% 60%;
+    --accent-foreground: 10 20% 18%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 33% 94%;
+
+    --border: 10 15% 75%;
+    --input: 10 15% 75%;
+    --ring: 160 26% 39%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors for funky design */
+    --teal: 160 26% 39%;
+    --coral: 16 65% 57%;
+    --cream: 40 33% 94%;
+    --mustard: 43 76% 60%;
+    --brown: 10 20% 18%;
+    --pink: 330 55% 78%;
+    --sage: 120 15% 65%;
+
+    --sidebar-background: 40 33% 94%;
+    --sidebar-foreground: 10 20% 18%;
+    --sidebar-primary: 160 26% 39%;
+    --sidebar-primary-foreground: 40 33% 94%;
+    --sidebar-accent: 43 76% 60%;
+    --sidebar-accent-foreground: 10 20% 18%;
+    --sidebar-border: 10 15% 75%;
+    --sidebar-ring: 160 26% 39%;
+  }
+
+  .dark {
+    --background: 10 20% 12%;
+    --foreground: 40 33% 94%;
+
+    --card: 10 20% 15%;
+    --card-foreground: 40 33% 94%;
+
+    --popover: 10 20% 15%;
+    --popover-foreground: 40 33% 94%;
+
+    --primary: 160 26% 45%;
+    --primary-foreground: 10 20% 12%;
+
+    --secondary: 16 65% 50%;
+    --secondary-foreground: 40 33% 94%;
+
+    --muted: 10 15% 25%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 43 76% 55%;
+    --accent-foreground: 10 20% 12%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 40 33% 94%;
+
+    --border: 10 15% 30%;
+    --input: 10 15% 30%;
+    --ring: 160 26% 45%;
+
+    --sidebar-background: 10 20% 12%;
+    --sidebar-foreground: 40 33% 94%;
+    --sidebar-primary: 160 26% 45%;
+    --sidebar-primary-foreground: 10 20% 12%;
+    --sidebar-accent: 10 15% 25%;
+    --sidebar-accent-foreground: 40 33% 94%;
+    --sidebar-border: 10 15% 30%;
+    --sidebar-ring: 160 26% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  .bg-funky-gradient {
+    background: linear-gradient(135deg, hsl(var(--cream)) 0%, hsl(var(--mustard) / 0.3) 100%);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+
+  .wavy-underline {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: hsl(var(--secondary));
+    text-underline-offset: 6px;
+  }
+}
